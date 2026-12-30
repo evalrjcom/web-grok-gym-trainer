@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Expert Gym Trainer - Comprehensive exercise library, program templates, and workout logger. Fully client-side.">
+  <title>Expert Gym Trainer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="header-inner">
+        <div class="logo">Expert <span>Gym</span> Trainer</div>
+        <nav>
+          <button class="nav-btn active" data-section="exercises">Exercises</button>
+          <button class="nav-btn" data-section="programs">Programs</button>
+          <button class="nav-btn" data-section="logger">Logger</button>
+          <button class="nav-btn" data-section="stats">Stats</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Exercises Section -->
+    <section id="exercises" class="section active">
+      <h1>Exercise Library</h1>
+      <p class="muted">Search and filter 60+ expert-level exercises with form cues, muscles, and equipment.</p>
+      <div class="filters">
+        <input type="search" id="search" class="search-input" placeholder="Search exercises..." autocomplete="off">
+        <select id="filter-category">
+          <option value="">All Categories</option>
+          <option>Compound</option>
+          <option>Olympic</option>
+          <option>Bodyweight</option>
+          <option>Isolation</option>
+          <option>Specialty</option>
+        </select>
+        <select id="filter-muscle">
+          <option value="">All Muscles</option>
+        </select>
+        <select id="filter-equipment">
+          <option value="">All Equipment</option>
+        </select>
+        <select id="filter-difficulty">
+          <option value="">All Levels</option>
+          <option>Beginner</option>
+          <option>Intermediate</option>
+          <option>Advanced</option>
+        </select>
+      </div>
+      <div id="exercise-grid" class="grid grid-2"></div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="section">
+      <h1>Program Templates</h1>
+      <p class="muted">Ready-to-use programs. Click a program to view sessions, then log workouts in the Logger.</p>
+      <div id="program-grid" class="grid grid-2"></div>
+    </section>
+
+    <!-- Logger Section -->
+    <section id="logger" class="section">
+      <h1>Workout Logger</h1>
+      <p class="muted">Log sets, reps, and weight. Data is stored locally in your browser.</p>
+      <div class="card" style="margin-bottom: 20px;">
+        <h3>Current Session</h3>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; align-items: center;">
+          <input type="text" id="session-name" placeholder="Session name (e.g. Push Day)" style="flex: 1; min-width: 180px;">
+          <button class="btn" id="save-session">Save Session</button>
+          <button class="btn btn-secondary" id="clear-session">Clear</button>
+        </div>
+        <div id="current-log"></div>
+        <button class="btn btn-secondary" id="add-set-btn" style="margin-top: 8px;">+ Add Set</button>
+      </div>
+      <div class="card">
+        <h3>Add Exercise to Session</h3>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+          <select id="log-exercise" style="flex: 1; min-width: 200px;"></select>
+          <input type="number" id="log-sets" placeholder="Sets" min="1" value="3" style="width: 70px;">
+          <input type="number" id="log-reps" placeholder="Reps" min="1" value="8" style="width: 70px;">
+          <input type="number" id="log-weight" placeholder="Weight" min="0" step="0.5" value="0" style="width: 90px;">
+          <select id="unit" style="width: 70px;">
+            <option value="lbs">lbs</option>
+            <option value="kg">kg</option>
+          </select>
+          <button class="btn" id="add-exercise-btn">Add</button>
+        </div>
+        <p class="muted" id="overload-suggestion" style="margin-top: 8px;"></p>
+      </div>
+      <div style="margin-top: 24px;">
+        <h2>History</h2>
+        <div id="history-list"></div>
+        <div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
+          <button class="btn btn-secondary" id="export-btn">Export JSON</button>
+          <label class="btn btn-secondary" style="cursor: pointer;">
+            Import JSON
+            <input type="file" id="import-file" accept=".json" style="display: none;">
+          </label>
+          <button class="btn btn-danger btn-sm" id="clear-all-btn">Clear All Data</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="section">
+      <h1>Training Stats</h1>
+      <p class="muted">Overview of your logged training (stored locally).</p>
+      <div class="grid grid-3" id="stats-grid" style="margin-bottom: 24px;"></div>
+      <div class="card">
+        <h3>Recent Muscle Focus</h3>
+        <p class="muted">Sets logged in the last 14 days by primary muscle.</p>
+        <div id="muscle-summary"></div>
+      </div>
+      <div class="card" style="margin-top: 16px;">
+        <h3>Personal Records</h3>
+        <div id="pr-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Exercise Detail Modal -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal" id="modal-content"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
